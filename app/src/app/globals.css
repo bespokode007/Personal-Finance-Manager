@@ -111,3 +111,13 @@ form:has(input[name="type"][value="fx"]:checked) .only-fx { display: grid; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .skel { border-radius: 8px; background: var(--track); animation: pulse 1.2s ease-in-out infinite alternate; }
 @keyframes pulse { to { opacity: 0.45; } }
+
+/* Progress bars and the month ring */
+.bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; margin-top: 8px; }
+.bar > i { display: block; height: 100%; border-radius: 3px; background: var(--accent); }
+.bar > i.warn { background: var(--warn-bar); }
+.bar > i.over { background: var(--danger-bar); }
+.danger { color: var(--danger-text); }
+.ring-card { display: flex; align-items: center; gap: 20px; text-align: left; }
+.stack-row { display: block; }
+.split { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }

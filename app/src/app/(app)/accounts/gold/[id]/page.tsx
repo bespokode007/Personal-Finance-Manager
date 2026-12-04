@@ -1,5 +1,6 @@
 import { notFound, redirect } from "next/navigation";
 import { Back } from "@/components/Back";
+import { ConfirmButton } from "@/components/ConfirmButton";
 import { GoldForm, readGold } from "@/components/GoldForm";
 import { loadGold } from "@/lib/data";
 import { supabase } from "@/lib/supabase";
@@ -34,7 +35,7 @@ export default async function EditGold({ params, searchParams }: PageProps<"/acc
       <GoldForm action={save} item={item} error={!!e} />
       <form action={remove} style={{ marginTop: 12 }}>
         <input type="hidden" name="id" value={item.id} />
-        <button className="head-btn" style={{ color: "var(--danger-text)", width: "100%" }}>Remove item</button>
+        <ConfirmButton label="Remove item" />
       </form>
     </>
   );

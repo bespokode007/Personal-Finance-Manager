@@ -67,3 +67,38 @@ export async function loadEntry(id: string): Promise<Entry | null> {
   if (error) throw error;
   return data && { ...data, amount: Number(data.amount) };
 }
+
+// Entries on or after a date, oldest month first is not needed: callers group them.
+export async function loadEntriesSince(from: string): Promise<Entry[]> {
+  const { data, error } = await (await supabase()).from("transactions").select("*").gte("date", from).order("date", { ascending: false });
+  if (error) throw error;
+  return data.map((e) => ({ ...e, amount: Number(e.amount) }));
+}
+
+export type Budget = { category: string; limit_amount: number };
+
+// This month's limits; if none are set yet, the most recent earlier month's carry forward.
+export async function loadBudgets(month: string): Promise<{ month: string | null; rows: Budget[] }> {
+  const { data, error } = await (await supabase()).from("budgets").select("month, category, limit_amount").lte("month", month).order("month", { ascending: false }).limit(50);
+  if (error) throw error;
+  const latest = data[0]?.month ?? null;
+  return { month: latest, rows: data.filter((b) => b.month === latest).map((b) => ({ category: b.category, limit_amount: Number(b.limit_amount) })) };
+}
+
+export type Subscription = { id: string; name: string; amount: number; cycle: "monthly" | "yearly"; renews_on: string };
+
+export async function loadSubscriptions(): Promise<Subscription[]> {
+  const { data, error } = await (await supabase()).from("subscriptions").select("*").order("renews_on");
+  if (error) throw error;
+  return data.map((s) => ({ ...s, amount: Number(s.amount) }));
+}
+
+export type Deposit = {
+  id: string; amount: number; from_account: string; given_on: string; returns_on: string; return_amount: number; status: "active" | "returned";
+};
+
+export async function loadDeposits(): Promise<Deposit[]> {
+  const { data, error } = await (await supabase()).from("qardan_deposits").select("*").order("returns_on");
+  if (error) throw error;
+  return data.map((d) => ({ ...d, amount: Number(d.amount), return_amount: Number(d.return_amount) }));
+}
