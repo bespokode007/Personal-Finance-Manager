@@ -121,3 +121,4 @@ form:has(input[name="type"][value="fx"]:checked) .only-fx { display: grid; }
 .ring-card { display: flex; align-items: center; gap: 20px; text-align: left; }
 .stack-row { display: block; }
 .split { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+@keyframes spin { to { transform: rotate(360deg); } }

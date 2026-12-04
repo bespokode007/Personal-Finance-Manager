@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Back } from "@/components/Back";
-import { goldINR, loadGold, loadRates, shortDate } from "@/lib/data";
+import { SyncRates } from "@/components/SyncRates";
+import { goldINR, loadGold, loadRates, shortDate, lastSynced } from "@/lib/data";
 import { formatINR } from "@/lib/money";
 
 export const instant = false;
@@ -30,6 +31,7 @@ export default async function Gold() {
         {missing && <p className="footnote warn" style={{ marginBottom: 0 }}>Some items have no rate yet. Add one under Rates.</p>}
       </div>
 
+      <SyncRates last={lastSynced(rates)} />
       <h2 className="section-label">Rate per gram</h2>
       <div className="glass group">
         {(["GOLD22", "GOLD24"] as const).map((code) => {

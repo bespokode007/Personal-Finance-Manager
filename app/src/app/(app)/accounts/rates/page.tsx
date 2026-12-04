@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { Back } from "@/components/Back";
-import { loadAccounts, loadRates, shortDate } from "@/lib/data";
+import { SyncRates } from "@/components/SyncRates";
+import { loadAccounts, loadRates, shortDate, lastSynced } from "@/lib/data";
 import { supabase } from "@/lib/supabase";
 
 export const instant = false;
@@ -34,7 +35,8 @@ export default async function Rates({ searchParams }: PageProps<"/accounts/rates
     <>
       <Back href="/accounts" label="Accounts" />
       <h1 className="large-title">Rates</h1>
-      <p className="footnote" style={{ margin: "-8px 4px 16px" }}>In rupees. Leave a box empty to keep its current rate. Sync from the internet comes in Phase 7.</p>
+      <p className="footnote" style={{ margin: "-8px 4px 16px" }}>Sync fetches today&apos;s prices. Gold is the international price; Indian shop prices run higher, so set it by hand if you want those. In rupees.</p>
+      <SyncRates last={lastSynced(rates)} />
       <form action={save} className="form">
         {codes.map((code) => {
           const r = rates.get(code);

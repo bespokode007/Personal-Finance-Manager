@@ -102,3 +102,9 @@ export async function loadDeposits(): Promise<Deposit[]> {
   if (error) throw error;
   return data.map((d) => ({ ...d, amount: Number(d.amount), return_amount: Number(d.return_amount) }));
 }
+
+// Newest synced (not hand-set) time, as "4 Dec, 5:30 pm" India time.
+export function lastSynced(rates: Map<string, Rate>) {
+  const t = [...rates.values()].filter((r) => !r.is_manual).map((r) => r.synced_at).sort().pop();
+  return t ? new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) : null;
+}

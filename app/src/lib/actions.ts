@@ -2,6 +2,7 @@
 import { redirect } from "next/navigation";
 import { loadAccounts } from "./data";
 import { readEntry } from "./entry";
+import { toRupeeRates } from "./rates";
 import { supabase } from "./supabase";
 
 const uuid = /^[0-9a-f-]{36}$/i;
@@ -39,4 +40,25 @@ export async function entryAccounts() {
 export async function lock() {
   await (await supabase()).auth.signOut();
   redirect("/login");
+}
+
+// Fetches gold and currency rates on demand. On any failure the old rates stay and the message says so.
+export async function syncRates(): Promise<string | null> {
+  try {
+    const codes = [...new Set((await loadAccounts()).filter((a) => a.type === "fx").map((a) => a.currency))];
+    const get = async (url: string) => {
+      const r = await fetch(url, { cache: "no-store", signal: AbortSignal.timeout(8000) });
+      if (!r.ok) throw new Error(`${url} answered ${r.status}`);
+      return r.json();
+    };
+    const [fx, gold] = await Promise.all([get("https://open.er-api.com/v6/latest/USD"), get("https://api.gold-api.com/price/XAU")]);
+    const rates = toRupeeRates(fx, gold, codes);
+    const synced_at = new Date().toISOString();
+    const { error } = await (await supabase()).from("rates").upsert(Object.entries(rates).map(([code, inr_value]) => ({ code, inr_value, synced_at, is_manual: false })));
+    if (error) throw error;
+    return null;
+  } catch (e) {
+    console.error("rate sync failed:", e);
+    return "Couldn't sync rates just now. Your last rates are kept; you can also set them by hand.";
+  }
 }
