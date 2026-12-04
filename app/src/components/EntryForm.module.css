@@ -9,7 +9,7 @@
 .amount:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 4px; border-radius: 14px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {
-  position: relative; min-height: 40px; padding: 0 16px; display: inline-flex; align-items: center;
+  position: relative; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center;
   border-radius: 999px; font-size: 15px; cursor: pointer;
   background: var(--glass-bg); border: 1px solid var(--glass-rim-shade);
   box-shadow: inset 1px 1px 0 -0.5px var(--glass-rim);

@@ -24,14 +24,14 @@ export default async function Budgets() {
     <>
       <div className="head">
         <h1 className="large-title">Budgets</h1>
-        <Link href="/budgets/edit" className="head-btn" style={{ display: "inline-flex", alignItems: "center" }}>Edit</Link>
+        <Link href="/budgets/edit" className="head-btn">Edit</Link>
       </div>
 
       <div className="glass card ring-card">
         <Ring value={gone} label={`${Math.round(gone * 100)}% of the month gone`} />
         <div>
           <div className="footnote">{monthLabel(month)} · {daysLeft} {daysLeft === 1 ? "day" : "days"} left</div>
-          <div style={{ fontSize: 28, fontWeight: 600, letterSpacing: -0.5 }}>{totalLimit ? formatINR(Math.max(0, totalLimit - totalSpent)) : "—"}</div>
+          <div className="sub-amt">{totalLimit ? formatINR(Math.max(0, totalLimit - totalSpent)) : "—"}</div>
           <div className="footnote">{totalLimit ? `left of ${formatINR(totalLimit)}` : "Set your monthly budgets with Edit"}</div>
         </div>
       </div>
@@ -52,7 +52,7 @@ export default async function Budgets() {
           );
         })}
       </div>
-      <p className="footnote" style={{ margin: "6px 16px 0" }}>Agency spending is kept out of these.</p>
+      <p className="note">Agency spending is kept out of these.</p>
 
       <h2 className="section-label">Subscriptions</h2>
       <div className="glass group">

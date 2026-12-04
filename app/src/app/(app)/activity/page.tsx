@@ -33,7 +33,7 @@ export default async function Activity({ searchParams }: PageProps<"/activity">)
       <nav className="glass seg" aria-label="Show" style={{ marginBottom: 8 }}>
         {filters.map(([f, label]) => (
           <Link key={f} href={link(f)} aria-current={show === f ? "true" : undefined} className={show === f ? "seg-on" : undefined}
-            style={{ flex: 1, minHeight: 38, display: "grid", placeItems: "center", borderRadius: 999, fontSize: 15, color: "var(--ink)" }}>
+            >
             {label}
           </Link>
         ))}
@@ -62,7 +62,7 @@ export default async function Activity({ searchParams }: PageProps<"/activity">)
           </div>
         </section>
       ))}
-      <a href="/export" download className="row row-link" style={{ justifyContent: "center", marginTop: 8 }}>Export all entries (CSV)</a>
+      <a href="/export" download className="row row-link center-link">Export all entries (CSV)</a>
       {!entries.length && <p className="footnote" style={{ textAlign: "center", marginTop: 24 }}>{q ? `Nothing matches “${q}”.` : "No entries yet. Tap + to add one."}</p>}
     </>
   );

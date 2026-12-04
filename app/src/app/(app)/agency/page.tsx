@@ -58,7 +58,7 @@ export default async function Agency() {
         ))}
         {!entries.length && <div className="row footnote">No agency entries yet. Tick Agency when you add one.</div>}
       </div>
-      <p className="footnote" style={{ margin: "6px 16px 0" }}>Kept out of the household budget; still counted in net worth.</p>
+      <p className="note">Kept out of the household budget; still counted in net worth.</p>
     </>
   );
 }

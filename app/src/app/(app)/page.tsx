@@ -84,7 +84,7 @@ export default async function Home() {
         {!summary.length && <Link href="/accounts/new" className="row row-link">Add your first account</Link>}
       </div>
 
-      <Link href="/activity" className="row row-link" style={{ justifyContent: "center", marginTop: 8 }}>See all activity</Link>
+      <Link href="/activity" className="row row-link center-link">See all activity</Link>
     </>
   );
 }
