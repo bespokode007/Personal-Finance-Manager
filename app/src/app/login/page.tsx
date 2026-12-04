@@ -14,7 +14,8 @@ async function sendLink(form: FormData) {
     // Only the two accounts created in Supabase can sign in; nobody can sign up.
     options: { shouldCreateUser: false, emailRedirectTo: `${origin}/auth/callback` },
   });
-  redirect(error ? "/login?e=1" : "/login?sent=1");
+  if (error) console.error("sign-in failed:", error.status, error.code, error.message);
+  redirect(!error ? "/login?sent=1" : error.status === 429 ? "/login?e=wait" : "/login?e=1");
 }
 
 export default async function Login({ searchParams }: PageProps<"/login">) {
@@ -28,7 +29,7 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
         <form action={sendLink} style={{ display: "grid", gap: 14 }}>
           <label htmlFor="email" className="footnote">Email</label>
           <input id="email" name="email" type="email" required autoComplete="email" className="input" />
-          {q.e && <p role="alert" style={{ color: "var(--danger-text)", margin: 0, fontSize: 15 }}>That email can&apos;t sign in here.</p>}
+          {q.e && <p role="alert" style={{ color: "var(--danger-text)", margin: 0, fontSize: 15 }}>{q.e === "wait" ? "Too many sign-in emails just now. Try again in an hour." : "That email can’t sign in here."}</p>}
           <button className="btn-primary">Send sign-in link</button>
         </form>
       )}
