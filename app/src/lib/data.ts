@@ -1,0 +1,58 @@
+import { fxToPaise, goldToPaise } from "./money";
+import { supabase } from "./supabase";
+
+export type Account = {
+  id: string;
+  type: "bank" | "cash" | "fx";
+  name: string;
+  currency: string;
+  last4: string | null;
+  opening_balance: number;
+  balance: number;
+};
+export type Rate = { code: string; inr_value: number; synced_at: string; is_manual: boolean };
+export type GoldItem = { id: string; name: string; grams: number; purity: "22K" | "24K"; bought_on: string | null; paid: number | null };
+
+export async function loadAccounts(): Promise<Account[]> {
+  const db = await supabase();
+  const [acc, tx] = await Promise.all([
+    db.from("accounts").select("*").order("created_at"),
+    db.from("transactions").select("amount, from_account, to_account"),
+  ]);
+  if (acc.error) throw acc.error;
+  if (tx.error) throw tx.error;
+  // shortcut: sums every entry in JS; move to a SQL view once there are tens of thousands of entries.
+  const delta = new Map<string, number>();
+  const add = (id: string | null, n: number) => id && delta.set(id, (delta.get(id) ?? 0) + n);
+  for (const t of tx.data) {
+    add(t.to_account, Number(t.amount));
+    add(t.from_account, -Number(t.amount));
+  }
+  return acc.data.map((a) => ({ ...a, opening_balance: Number(a.opening_balance), balance: Number(a.opening_balance) + (delta.get(a.id) ?? 0) }));
+}
+
+export async function loadRates(): Promise<Map<string, Rate>> {
+  const { data, error } = await (await supabase()).from("rates").select("*");
+  if (error) throw error;
+  return new Map(data.map((r) => [r.code, { ...r, inr_value: Number(r.inr_value) }]));
+}
+
+export async function loadGold(): Promise<GoldItem[]> {
+  const { data, error } = await (await supabase()).from("gold_items").select("*").order("bought_on", { ascending: false, nullsFirst: false });
+  if (error) throw error;
+  return data.map((g) => ({ ...g, grams: Number(g.grams), paid: g.paid == null ? null : Number(g.paid) }));
+}
+
+// INR value in paise, or null when the needed rate is missing.
+export function accountINR(a: Account, rates: Map<string, Rate>) {
+  if (a.currency === "INR") return a.balance;
+  const r = rates.get(a.currency);
+  return r ? fxToPaise(a.balance, r.inr_value) : null;
+}
+
+export function goldINR(g: GoldItem, rates: Map<string, Rate>) {
+  const r = rates.get(g.purity === "24K" ? "GOLD24" : "GOLD22");
+  return r ? goldToPaise(g.grams, r.inr_value) : null;
+}
+
+export const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
