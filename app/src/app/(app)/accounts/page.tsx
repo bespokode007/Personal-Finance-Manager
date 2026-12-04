@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { accountINR, goldINR, loadAccounts, loadGold, loadRates } from "@/lib/data";
+import { accountINR, goldINR, loadAccounts, loadDeposits, loadGold, loadRates } from "@/lib/data";
 import { formatINR, formatMoney } from "@/lib/money";
 
 export const instant = false;
@@ -7,7 +7,8 @@ export const instant = false;
 const tint = { bank: ["var(--tint-blue)", "B"], cash: ["var(--tint-green)", "₹"], fx: ["var(--tint-cyan)", "$"] } as const;
 
 export default async function Accounts() {
-  const [accounts, rates, gold] = await Promise.all([loadAccounts(), loadRates(), loadGold()]);
+  const [accounts, rates, gold, allDeposits] = await Promise.all([loadAccounts(), loadRates(), loadGold(), loadDeposits()]);
+  const deposits = allDeposits.filter((d) => d.status === "active");
   const local = accounts.filter((a) => a.type !== "fx");
   const fx = accounts.filter((a) => a.type === "fx");
   const goldValues = gold.map((g) => goldINR(g, rates));
@@ -55,7 +56,7 @@ export default async function Accounts() {
         </>
       )}
 
-      <h2 className="section-label">Gold and rates</h2>
+      <h2 className="section-label">Gold, deposits and rates</h2>
       <div className="glass group">
         <Link href="/accounts/gold" className="row">
           <span className="ic" style={{ background: "var(--tint-amber)" }} aria-hidden="true">Au</span>
@@ -64,6 +65,14 @@ export default async function Accounts() {
             <span className="footnote">{gold.length ? `${grams.toLocaleString("en-IN")} g · ${gold.length} ${gold.length === 1 ? "item" : "items"}` : "No items yet"}</span>
           </span>
           <span className={goldMissing ? "amt chev warn" : "amt chev"}>{goldMissing ? "No rate" : formatINR(goldTotal)}</span>
+        </Link>
+        <Link href="/qardan" className="row">
+          <span className="ic" style={{ background: "var(--tint-violet)", color: "var(--qardan)" }} aria-hidden="true">Q</span>
+          <span className="grow">
+            Husaini Qardan Hasana
+            <span className="footnote">{deposits.length ? `${deposits.length} active` : "No active deposits"}</span>
+          </span>
+          <span className="amt chev">{formatINR(deposits.reduce((s, d) => s + d.amount, 0))}</span>
         </Link>
         <Link href="/accounts/rates" className="row">
           <span className="ic" style={{ background: "var(--tint-violet)" }} aria-hidden="true">%</span>

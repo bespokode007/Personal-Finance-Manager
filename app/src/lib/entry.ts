@@ -18,8 +18,9 @@ export type Entry = {
   note: string | null;
   added_by: string;
   is_agency: boolean;
+  qardan_id?: string | null;
 };
-export type EntryRow = Omit<Entry, "id" | "added_by">;
+export type EntryRow = Omit<Entry, "id" | "added_by" | "qardan_id">;
 
 // Validates a posted entry. Returns the row to save, or a message for the person.
 export function readEntry(form: FormData): EntryRow | string {
