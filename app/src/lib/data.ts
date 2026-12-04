@@ -1,5 +1,5 @@
 import { deltas, type Entry } from "./entry";
-import { fxToPaise, goldToPaise } from "./money";
+import { fxToPaise, goldToPaise, parseAmount } from "./money";
 import { supabase } from "./supabase";
 
 export type Account = {
@@ -107,4 +107,19 @@ export async function loadDeposits(): Promise<Deposit[]> {
 export function lastSynced(rates: Map<string, Rate>) {
   const t = [...rates.values()].filter((r) => !r.is_manual).map((r) => r.synced_at).sort().pop();
   return t ? new Date(t).toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" }) : null;
+}
+
+// Search and filter for the Activity screen. Newest 200 matches.
+export async function searchEntries(q: string, show: "all" | "household" | "agency"): Promise<Entry[]> {
+  let query = (await supabase()).from("transactions").select("*").order("date", { ascending: false }).order("created_at", { ascending: false }).limit(200);
+  if (show !== "all") query = query.eq("is_agency", show === "agency");
+  // Characters that would break the filter text are dropped; the rest is matched anywhere in note or category.
+  const text = q.replace(/[,()*%\:."']/g, " ").trim().slice(0, 60);
+  if (text) {
+    const paise = parseAmount(q.trim());
+    query = query.or([`note.ilike.*${text}*`, `category.ilike.*${text}*`, ...(paise ? [`amount.eq.${paise}`] : [])].join(","));
+  }
+  const { data, error } = await query;
+  if (error) throw error;
+  return data.map((e) => ({ ...e, amount: Number(e.amount) }));
 }
