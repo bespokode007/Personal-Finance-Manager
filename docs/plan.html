@@ -81,7 +81,7 @@ const updated = '4 Dec 2026';
 const decisions = [
  ['Tech stack', 'Next.js (App Router) + TypeScript, Supabase Postgres, installable PWA', 'ok'],
  ['Hosting', 'Vercel free tier + Supabase free tier', 'ok'],
- ['Login', 'Supabase email magic link, only your two email addresses allowed', 'ok'],
+ ['Login', 'Name + 6-digit PIN (Supabase password), only your two accounts', 'ok'],
  ['Rates service', 'Currency: open.er-api.com. Gold: gold-api.com spot price converted to rupees per gram (tested, both work, no key). Manual override for Indian retail price', 'ok'],
 ];
 const phases = [
@@ -92,10 +92,11 @@ const phases = [
   ['y','Create Next.js project, git repo, lint, test runner (node --test)'],
   ['y','Schema migration for all tables with row-level security (written, not yet run)'],
   ['y','Supabase project created, schema migration run, keys in .env.local'],
-  ['w','Run 0002_grants.sql, invite both emails, then sign in on this computer','needs you'],
-  ['y','Design tokens from DESIGN.md: colour, type, glass, honeycomb'],
+  ['y','Code pushed to GitHub (mintfold-53/Personal-Finance-Manager)'],
+  ['w','Set each PIN in Supabase, add wife to .env.local, sign in','needs you'],
+  ['y','Design tokens from DESIGN.md: colour, type, glass (no honeycomb background)'],
   ['y','App shell: floating tab bar, Add button, sheet (back links come with Phase 1 detail screens)'],
-  ['y','Magic link login, two users only, "added by" from session (code done, untested until Supabase exists)'],
+  ['y','PIN login: pick name, 6-digit PIN (Supabase password), no emails'],
   ['y','PWA manifest and icon'],
   ['','iPhone home-screen icon (PNG) and install test'],
   ['','Deploy to Vercel; check on iPhone and desktop'],

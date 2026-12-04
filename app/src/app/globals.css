@@ -21,7 +21,6 @@
   --glyph: #1e3a8a;
   --glass-bg: rgba(255, 255, 255, 0.72);
   --glass-filter: blur(20px) saturate(160%);
-  --honeycomb: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='48.5'%3E%3Cpath d='M0 8.08L14 0L28 8.08V24.25L14 32.33L0 24.25M14 32.33V48.5' fill='none' stroke='rgba(15,23,42,0.045)' stroke-width='0.8'/%3E%3C/svg%3E");
   color-scheme: light;
 }
 
@@ -30,7 +29,7 @@
 html, body { margin: 0; }
 
 body {
-  background: var(--bg) var(--honeycomb);
+  background: var(--bg);
   color: var(--ink);
   font: 400 17px/1.35 -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif;
   font-variant-numeric: tabular-nums;

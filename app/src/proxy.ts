@@ -25,7 +25,7 @@ export async function proxy(request: NextRequest) {
   });
 
   const { data } = await db.auth.getUser();
-  const open = request.nextUrl.pathname.startsWith("/login") || request.nextUrl.pathname.startsWith("/auth");
+  const open = request.nextUrl.pathname.startsWith("/login");
   if (!data.user && !open) return NextResponse.redirect(new URL("/login", request.url));
   return response;
 }
