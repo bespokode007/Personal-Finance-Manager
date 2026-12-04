@@ -11,9 +11,11 @@
 .chip {
   position: relative; min-height: 44px; padding: 0 16px; display: inline-flex; align-items: center;
   border-radius: 999px; font-size: 15px; cursor: pointer;
-  background: var(--glass-bg); border: 1px solid var(--glass-rim-shade);
+  background: var(--field); border: 1px solid var(--divider);
   box-shadow: inset 1px 1px 0 -0.5px var(--glass-rim);
 }
+.chip { transition: background var(--fast) ease, color var(--fast) ease, transform var(--fast) ease; }
+.chip:active { transform: scale(0.95); }
 .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
 .chip:has(input:focus-visible) { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .on { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }

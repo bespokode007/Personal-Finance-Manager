@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { haptic } from "@/lib/haptics";
 import { AddSheet } from "./AddSheet";
 import s from "./TabBar.module.css";
 
@@ -16,15 +17,17 @@ const tabs = [
 export function TabBar() {
   const path = usePathname();
   const [adding, setAdding] = useState(false);
+  const active = tabs.findIndex((t) => (t.href === "/" ? path === "/" : path.startsWith(t.href)));
   return (
     <>
       <div className={s.fade} aria-hidden="true" />
       <nav className={s.wrap} aria-label="Main">
         <div className={`glass glass-clear ${s.bar}`}>
+          {active >= 0 && <span className={s.pill} style={{ "--i": active } as React.CSSProperties} aria-hidden="true" />}
           {tabs.map((t) => {
             const on = t.href === "/" ? path === "/" : path.startsWith(t.href);
             return (
-              <Link key={t.href} href={t.href} className={on ? `${s.tab} ${s.on}` : s.tab} aria-current={on ? "page" : undefined}>
+              <Link key={t.href} href={t.href} className={on ? `${s.tab} ${s.on}` : s.tab} aria-current={on ? "page" : undefined} onClick={() => !on && haptic()}>
                 <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
                   <path d={t.d} fill={on ? "currentColor" : "none"} fillOpacity={on ? 0.18 : 0} stroke="currentColor" strokeWidth="1.7" strokeLinejoin="round" />
                 </svg>
@@ -33,8 +36,8 @@ export function TabBar() {
             );
           })}
         </div>
-        <button className={s.add} aria-label="Add entry" onClick={() => setAdding(true)}>
-          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" /></svg>
+        <button className={s.add} aria-label="Add entry" onClick={() => { haptic(); setAdding(true); }}>
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="var(--on-accent)" strokeWidth="2.4" strokeLinecap="round" /></svg>
         </button>
       </nav>
       {adding && <AddSheet onClose={() => setAdding(false)} />}

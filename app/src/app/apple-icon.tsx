@@ -7,7 +7,7 @@ export const contentType = "image/png";
 export default function AppleIcon() {
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", background: "#0F766E", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", fontSize: 96, fontWeight: 600 }}>
+      <div style={{ width: "100%", height: "100%", background: "#0B0F14", display: "flex", alignItems: "center", justifyContent: "center", color: "#2DD4BF", fontSize: 96, fontWeight: 600 }}>
         ₹
       </div>
     ),

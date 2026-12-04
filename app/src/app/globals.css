@@ -1,42 +1,45 @@
-/* Tokens: True Glass (light theme) over DESIGN.md semantics. */
+/* Tokens: True Glass, dark theme ("Night Glass"). */
 :root {
-  --bg: #eef1f4;
-  --ink: #0f1720;
-  --mut: #475569;
-  --accent: #0f766e;
-  --accent-hover: #115e59;
-  --on-accent: #fff;
-  --focus-ring: #b45309;
-  --glow-1: #5eead4;
-  --glow-2: #fcd34d;
-  --positive: #248a3d;
-  --warn-bar: #ff9f0a;
-  --warn-text: #c93400;
-  --danger-bar: #ff3b30;
-  --danger-text: #d70015;
-  --qardan: #af52de;
-  --divider: rgba(60, 60, 67, 0.12);
-  --track: rgba(60, 60, 67, 0.1);
-  --tint-blue: #eff4ff;
-  --tint-green: #ecfdf3;
-  --tint-amber: #fff7e6;
-  --tint-cyan: #ecfeff;
-  --tint-violet: #f5f0ff;
-  --glyph: #1e3a8a;
-  --glass-bg: rgba(255, 255, 255, 0.72); /* frosted: content and text */
-  --glass-clear: rgba(255, 255, 255, 0.45); /* clear: floating controls */
+  --bg: #0b0f14;
+  --ink: #f5f7fa;
+  --mut: #a3adba;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --on-accent: #0b0f14;
+  --focus-ring: #fcd34d;
+  --glow-1: #0f766e;
+  --glow-2: #b45309;
+  --positive: #4ade80;
+  --warn-bar: #fbbf24;
+  --warn-text: #fcd34d;
+  --danger-bar: #f87171;
+  --danger-text: #fca5a5;
+  --qardan: #d8b4fe;
+  --divider: rgba(255, 255, 255, 0.1);
+  --track: rgba(255, 255, 255, 0.1);
+  --press: rgba(255, 255, 255, 0.06);
+  --raised: rgba(45, 212, 191, 0.16); /* selected segment or tab */
+  --field: rgba(255, 255, 255, 0.06);
+  --tint-blue: rgba(96, 165, 250, 0.16);
+  --tint-green: rgba(74, 222, 128, 0.16);
+  --tint-amber: rgba(251, 191, 36, 0.16);
+  --tint-cyan: rgba(45, 212, 191, 0.16);
+  --tint-violet: rgba(216, 180, 254, 0.16);
+  --glyph: #e2e8f0;
+  --glass-bg: rgba(255, 255, 255, 0.06); /* frosted: content and text */
+  --glass-clear: rgba(255, 255, 255, 0.05); /* clear: floating controls */
   --glass-filter: blur(18px) saturate(180%);
-  --glass-rim: rgba(255, 255, 255, 0.95);
-  --glass-rim-shade: rgba(15, 23, 32, 0.14);
-  --glass-specular: rgba(255, 255, 255, 0.9);
-  --glass-caustic: rgba(15, 118, 110, 0.14);
-  --fringe-warm: rgba(255, 120, 80, 0.25);
-  --fringe-cool: rgba(80, 160, 255, 0.25);
-  --shadow-glass: 0 12px 40px rgba(15, 23, 32, 0.12);
+  --glass-rim: rgba(255, 255, 255, 0.45);
+  --glass-rim-shade: rgba(0, 0, 0, 0.35);
+  --glass-specular: rgba(255, 255, 255, 0.35);
+  --glass-caustic: rgba(45, 212, 191, 0.18);
+  --fringe-warm: rgba(255, 120, 80, 0.35);
+  --fringe-cool: rgba(80, 160, 255, 0.35);
+  --shadow-glass: 0 12px 40px rgba(0, 0, 0, 0.5);
   --radius-md: 12px;
   --radius-lg: 24px;
   --fast: 180ms;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
 * { box-sizing: border-box; min-width: 0; }
@@ -46,8 +49,8 @@ html, body { margin: 0; }
 /* Glass needs a scene: a faint teal and amber light behind everything. */
 body {
   background:
-    radial-gradient(600px 420px at 8% -6%, color-mix(in srgb, var(--glow-1) 45%, transparent), transparent 70%),
-    radial-gradient(560px 420px at 105% 40%, color-mix(in srgb, var(--glow-2) 35%, transparent), transparent 70%),
+    radial-gradient(600px 420px at 8% -6%, color-mix(in srgb, var(--glow-1) 80%, transparent), transparent 70%),
+    radial-gradient(560px 420px at 105% 40%, color-mix(in srgb, var(--glow-2) 45%, transparent), transparent 70%),
     var(--bg);
   background-attachment: fixed;
   color: var(--ink);
@@ -70,7 +73,7 @@ button { font: inherit; }
   box-shadow:
     inset 1.5px 1.5px 0 -0.5px var(--glass-rim),
     inset -1px -1.5px 0 -0.5px var(--glass-rim-shade),
-    inset 0 0 0 1px rgba(255, 255, 255, 0.55),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
     inset 2px 0 6px -4px var(--fringe-cool),
     inset -2px 0 6px -4px var(--fringe-warm),
     var(--shadow-glass);
@@ -106,7 +109,7 @@ button { font: inherit; }
 .btn-primary {
   display: block; width: 100%; min-height: 50px; border: 0; border-radius: 999px;
   background: var(--accent); color: var(--on-accent); font-size: 17px; font-weight: 600; cursor: pointer;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px -8px var(--glass-caustic), 0 10px 24px -10px rgba(15, 118, 110, 0.45);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 8px 20px -8px var(--glass-caustic), 0 10px 24px -10px rgba(0, 0, 0, 0.5);
   transition: transform var(--fast) ease, background var(--fast) ease;
 }
 .btn-primary:active { transform: scale(0.98); }
@@ -115,13 +118,13 @@ button { font: inherit; }
 
 .input {
   width: 100%; min-height: 44px; padding: 11px 14px; font-size: 17px; color: var(--ink);
-  border: 1px solid var(--glass-rim-shade); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.85);
-  box-shadow: inset 0 1px 2px rgba(15, 23, 32, 0.05);
+  border: 1px solid var(--divider); border-radius: var(--radius-md); background: var(--field);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25);
 }
 .input:focus { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 
 @media (prefers-reduced-transparency: reduce) {
-  .glass, .glass-clear { background: #fff; backdrop-filter: none; }
+  .glass, .glass-clear { background: #161b22; backdrop-filter: none; }
   .glass::before { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -130,7 +133,7 @@ button { font: inherit; }
 
 /* Rows, forms and cards */
 a.row { color: inherit; transition: background var(--fast) ease; }
-a.row:active { background: rgba(15, 23, 32, 0.06); }
+a.row:active { background: var(--press); }
 .ic { width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center; flex: none; color: var(--glyph); font-size: 15px; font-weight: 600; }
 .grow { flex: 1; }
 .grow .footnote { display: block; }
@@ -148,7 +151,7 @@ a.row-link { color: var(--accent); }
 .seg { display: flex; padding: 2px; border-radius: 999px; }
 .seg label, .seg a { flex: 1; position: relative; min-height: 40px; display: grid; place-items: center; border-radius: 999px; font-size: 15px; color: var(--ink); cursor: pointer; }
 .seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
-.seg label:has(input:checked) { background: rgba(255, 255, 255, 0.9); box-shadow: inset 1px 1px 0 -0.5px var(--glass-rim), inset 0 0 0 1px var(--glass-rim-shade), 0 2px 6px rgba(15, 23, 32, 0.08); font-weight: 600; }
+.seg label:has(input:checked) { background: var(--raised); color: var(--accent); box-shadow: inset 1px 1px 0 -0.5px var(--glass-rim); font-weight: 600; }
 .seg label:has(input:focus-visible) { outline: 2px solid var(--focus-ring); }
 .only-bank, .only-fx { display: none; }
 form:has(input[name="type"][value="bank"]:checked) .only-bank,
@@ -170,4 +173,14 @@ form:has(input[name="type"][value="fx"]:checked) .only-fx { display: grid; }
 .stack-row { display: block; }
 .split { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
 @keyframes spin { to { transform: rotate(360deg); } }
-.seg-on { background: rgba(255, 255, 255, 0.9); box-shadow: inset 1px 1px 0 -0.5px var(--glass-rim), inset 0 0 0 1px var(--glass-rim-shade), 0 2px 6px rgba(15, 23, 32, 0.08); font-weight: 600; }
+.seg-on { background: var(--raised); color: var(--accent); box-shadow: inset 1px 1px 0 -0.5px var(--glass-rim); font-weight: 600; }
+
+/* Motion: short, eased, and only where it explains a change. Reduced motion turns it all off (above). */
+.page-in { animation: page-in 280ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(10px); } }
+.unlock-in { animation: unlock-in 620ms cubic-bezier(0.2, 0.9, 0.25, 1) both; }
+@keyframes unlock-in { from { opacity: 0; transform: scale(1.08); filter: blur(12px); } }
+.bar > i { transform-origin: left; animation: grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1) 120ms both; }
+@keyframes grow { from { transform: scaleX(0); } }
+.btn-primary:active, .head-btn:active, a.row-link:active { opacity: 0.7; }
+.seg label, .seg a { transition: background var(--fast) ease, color var(--fast) ease; }
