@@ -15,7 +15,7 @@ async function lockedUntil(db: Awaited<ReturnType<typeof supabase>>) {
   const { data, error } = await db.rpc("pin_locked_until");
   if (error) {
     console.error("pin lock check failed:", error.message);
-    return new Date(Date.now() + 60_000).toISOString();
+    return "unavailable";
   }
   return data as string | null;
 }
@@ -55,7 +55,7 @@ const Bill = () => (
 
 export default async function Login({ searchParams }: PageProps<"/login">) {
   const [{ e }, until] = await Promise.all([searchParams, supabase().then(lockedUntil)]);
-  const at = until && new Date(until).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
+  const at = until && until !== "unavailable" && new Date(until).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
   return (
     <main className={s.stage}>
       <div className={s.rain} aria-hidden="true">
@@ -76,7 +76,7 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
         <p className={s.sub}>Enter your PIN to open Our Money</p>
         <PinInput error={!!e && !until} locked={!!until} />
         <p role="alert" className={s.error}>
-          {until ? `Too many wrong tries. Locked until ${at}.` : e ? "That PIN didn’t work. Try again." : ""}
+          {until === "unavailable" ? "Can’t check the PIN right now. Try again in a minute." : until ? `Too many wrong tries. Locked until ${at}.` : e ? "That PIN didn’t work. Try again." : ""}
         </p>
       </form>
     </main>

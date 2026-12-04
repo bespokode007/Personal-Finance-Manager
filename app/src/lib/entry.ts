@@ -1,6 +1,6 @@
 import { parseAmount } from "./money.ts";
 
-// shortcut: fixed lists; Phase 3 makes the expense envelopes editable.
+// shortcut: fixed category names (budget limits are editable); add a categories table if you need new ones.
 export const CATEGORIES = {
   expense: ["Food", "Household", "Subscriptions", "Personal", "Savings", "Other"],
   income: ["Salary", "Agency", "Gift", "Other"],

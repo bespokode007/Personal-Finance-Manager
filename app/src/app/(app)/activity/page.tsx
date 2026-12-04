@@ -62,6 +62,7 @@ export default async function Activity({ searchParams }: PageProps<"/activity">)
           </div>
         </section>
       ))}
+      <a href="/export" download className="row row-link" style={{ justifyContent: "center", marginTop: 8 }}>Export all entries (CSV)</a>
       {!entries.length && <p className="footnote" style={{ textAlign: "center", marginTop: 24 }}>{q ? `Nothing matches “${q}”.` : "No entries yet. Tap + to add one."}</p>}
     </>
   );
