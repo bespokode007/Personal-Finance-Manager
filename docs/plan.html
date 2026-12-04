@@ -81,7 +81,7 @@ const updated = '4 Dec 2026';
 const decisions = [
  ['Tech stack', 'Next.js (App Router) + TypeScript, Supabase Postgres, installable PWA', 'ok'],
  ['Hosting', 'Vercel free tier + Supabase free tier', 'ok'],
- ['Login', 'Name + 6-digit PIN (Supabase password), only your two accounts', 'ok'],
+ ['Login', 'One shared 6-digit PIN for the household (no names)', 'ok'],
  ['Rates service', 'Currency: open.er-api.com. Gold: gold-api.com spot price converted to rupees per gram (tested, both work, no key). Manual override for Indian retail price', 'ok'],
 ];
 const phases = [
@@ -96,7 +96,7 @@ const phases = [
   ['y','PINs set in Supabase; both of you can sign in'],
   ['y','Design tokens from DESIGN.md: colour, type, glass (no honeycomb background)'],
   ['y','App shell: floating tab bar, Add button, sheet (back links come with Phase 1 detail screens)'],
-  ['y','PIN login: pick name, 6-digit PIN (Supabase password), no emails'],
+  ['y','Single shared PIN screen: glass panel, falling notes, auto-submit'],
   ['y','PWA manifest and icon'],
   ['y','iPhone home-screen icon (PNG)'],
   ['y','Added to Home Screen on both iPhones'],
@@ -110,7 +110,7 @@ const phases = [
   ['y','Accounts grouped list screen'],
   ['y','Gold screen: value, rate, holdings, gain on price paid'],
   ['y','Indian number formatting helper with tests'],
-  ['y','Switch user button on Home (sign out)'],
+  ['y','Lock button on Home (sign out)'],
   ['','Enter your real accounts, gold and rates','needs you'],
  ]],
  ['Transactions', 'Add entry in 3 taps', [
@@ -121,6 +121,7 @@ const phases = [
   ['y','Tests: balances stay correct after add, edit, delete'],
   ['','Measure: common entry takes 3 taps'],
   ['y','Speed: instant loading screens, no Supabase round trip per click'],
+  ['y','Speed: app servers moved to Mumbai, next to the database'],
  ]],
  ['Budgets', 'Monthly envelopes and subscriptions', [
   ['','Envelopes: Household, Food, Subscriptions, Savings, Personal (editable)'],
