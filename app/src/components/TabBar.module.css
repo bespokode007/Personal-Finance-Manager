@@ -13,10 +13,14 @@
 .add {
   flex: none; width: 56px; height: 56px; border: 0; border-radius: 50%; cursor: pointer;
   background: var(--accent); display: grid; place-items: center;
-  box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.55);
+  box-shadow: inset 1.5px 1.5px 0 -0.5px rgba(255, 255, 255, 0.5), 0 10px 24px -8px rgba(15, 118, 110, 0.55);
+  transition: transform var(--fast) ease;
 }
 .add:hover { background: var(--accent-hover); }
+.add:active { transform: scale(0.94); }
+.tab:active { background: rgba(15, 23, 32, 0.06); }
+.on { background: rgba(255, 255, 255, 0.7); box-shadow: inset 1px 1px 0 -0.5px var(--glass-rim), inset 0 0 0 1px var(--glass-rim-shade); }
 .fade {
   position: fixed; z-index: 9; left: 0; right: 0; bottom: 0; height: 140px; pointer-events: none;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 70%);
+  background: linear-gradient(to bottom, rgba(238, 241, 244, 0), var(--bg) 75%);
 }

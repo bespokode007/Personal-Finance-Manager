@@ -20,7 +20,7 @@ export function TabBar() {
     <>
       <div className={s.fade} aria-hidden="true" />
       <nav className={s.wrap} aria-label="Main">
-        <div className={`glass ${s.bar}`}>
+        <div className={`glass glass-clear ${s.bar}`}>
           {tabs.map((t) => {
             const on = t.href === "/" ? path === "/" : path.startsWith(t.href);
             return (
