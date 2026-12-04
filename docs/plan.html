@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Money build plan</title>
+<style>
+/* VOICE: calm, clear progress log for two people building their own money app
+   IDEA: the app's own grouped lists (DESIGN.md v2) used as the build checklist
+   PICTURE: a big progress ring + phase rows, each phase a glass grouped list
+   COLOUR and TYPE: white, ink #0F172A, one accent #2563EB, green only for done; system font
+   LAYOUT: one column, 760px max, phases stacked, decisions first */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1020);--ink:light-dark(#0F172A,#e8edf7);--mut:light-dark(#64748B,#9aa6bd);--ac:light-dark(#2563EB,#6b9bff);--ok:light-dark(#248A3D,#4cc46a);--warn:light-dark(#C93400,#ffb35c);--glass:light-dark(rgba(255,255,255,.72),rgba(30,38,60,.72));--line:light-dark(rgba(60,60,67,.12),rgba(235,235,245,.12));--track:light-dark(rgba(60,60,67,.1),rgba(235,235,245,.12))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,'SF Pro Text',Inter,system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:0 auto;padding:56px 20px 80px}
+h1{font-size:34px;font-weight:700;letter-spacing:-.6px;line-height:1.1;margin:0 0 6px;text-wrap:balance}
+.sub{color:var(--mut);font-size:15px;margin:0}
+.hero{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center;margin:28px 0 8px}
+.ring{width:120px;height:120px}
+.big{font-size:48px;font-weight:600;letter-spacing:-1px;line-height:1}
+.now{margin-top:8px;color:var(--mut);font-size:15px}.now b{color:var(--ink);font-weight:600}
+h2{font-size:13px;font-weight:400;color:var(--mut);margin:26px 16px 6px}
+.g{background:var(--glass);backdrop-filter:blur(20px) saturate(160%);border:1px solid light-dark(rgba(15,23,42,.06),rgba(255,255,255,.08));border-radius:22px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 34px -14px rgba(37,99,235,.18);overflow:hidden}
+details>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 16px;min-height:56px}
+details>summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:2px solid var(--ac);outline-offset:-2px;border-radius:22px}
+.ic{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:13px;font-weight:600;background:light-dark(#EFF4FF,#1c2a4d);color:light-dark(#1E3A8A,#a9c2ff)}
+.done .ic{background:light-dark(#ECFDF3,#15361f);color:var(--ok)}
+.t{font-weight:600}.f{font-size:13px;color:var(--mut)}
+.cnt{font-size:15px;color:var(--mut);white-space:nowrap}
+.bar{height:6px;border-radius:3px;background:var(--track);margin:0 16px 12px 62px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.done .bar i{background:var(--ok)}
+ul{list-style:none;margin:0;padding:0 16px 8px 62px}
+li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;padding:9px 0;border-top:.5px solid var(--line);font-size:15px}
+.bx{width:20px;height:20px;border-radius:50%;border:1.5px solid var(--mut);margin-top:1px;display:grid;place-items:center}
+li.y .bx{background:var(--ok);border-color:var(--ok)}li.y .bx::after{content:'';width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+li.w .bx{border-color:var(--ac);border-width:2px}li.w .bx::after{content:'';width:8px;height:8px;border-radius:50%;background:var(--ac)}
+li.y span{color:var(--mut)}
+.tag{font-size:12px;color:var(--ac);margin-left:6px;white-space:nowrap}
+.dec{padding:4px 16px}.dec div{padding:11px 0;border-top:.5px solid var(--line);font-size:15px}.dec div:first-child{border:0}
+.dec b{font-weight:600}.pend{color:var(--warn);font-size:13px;white-space:nowrap}
+.notes{padding:6px 16px 10px}.notes p{margin:10px 0;font-size:15px}
+.upd{margin-top:28px;font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:600px){.hero{grid-template-columns:1fr;justify-items:start}.bar{margin-left:16px}ul{padding-left:16px}}
+@media(prefers-reduced-transparency:reduce){.g{background:var(--bg);backdrop-filter:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Our Money: build plan</h1>
+<p class="sub">Live checklist. Claude ticks each task as it is finished and verified.</p>
+
+<div class="hero">
+ <svg class="ring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--track)" stroke-width="8"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--ac)" stroke-width="8" stroke-linecap="round" transform="rotate(-90 60 60)" stroke-dasharray="0 327"/></svg>
+ <div><div class="big" id="pct">0%</div><div class="f" id="tot"></div><div class="now" id="now"></div></div>
+</div>
+
+<h2>Decisions needed before code</h2>
+<div class="g dec" id="dec"></div>
+
+<h2>Plan review: changes I suggest to PROJECT.md</h2>
+<div class="g notes">
+<p><b>Balances derived, not typed.</b> Store an opening balance per account and compute the current balance from transactions. A stored balance that each entry edits drifts the first time an edit or delete goes wrong.</p>
+<p><b>Money as whole paise (integers).</b> No floating-point rounding errors in totals.</p>
+<p><b>Gold rates per purity.</b> <code>rates</code> needs separate 22K and 24K gold rows (per gram), not one gold rate.</p>
+<p><b>Qardan Hasana as transfers.</b> Giving a deposit is a transfer out of a bank; marking it returned creates the matching transfer back, so net worth stays right.</p>
+<p><b>Subscriptions need a cycle</b> (monthly or yearly) so the renewal date can roll forward.</p>
+<p><b>Foreign currency.</b> v1 assumes every entry is in INR and foreign currency only changes by editing the amount held. Say if you spend from USD/AED directly.</p>
+<p><b>Riskiest unknown: the gold rate source.</b> Free, reliable INR gold prices are the shakiest dependency, so I check it in Phase 0, before any screen depends on it. Manual rates work from Phase 1 regardless.</p>
+</div>
+
+<div id="phases"></div>
+<p class="upd" id="upd"></p>
+</main>
+<script>
+{
+const updated = '4 Dec 2026';
+// status: y = done, w = in progress, '' = to do
+const decisions = [
+ ['Tech stack', 'Next.js (App Router) + TypeScript, Supabase Postgres, installable PWA', 'ok'],
+ ['Hosting', 'Vercel free tier + Supabase free tier', 'ok'],
+ ['Login', 'Supabase email magic link, only your two email addresses allowed', 'ok'],
+ ['Rates service', 'Currency: open.er-api.com. Gold: gold-api.com spot price converted to rupees per gram (tested, both work, no key). Manual override for Indian retail price', 'ok'],
+];
+const phases = [
+ ['Foundations', 'Repo, design system, app shell, login', [
+  ['y','Review PROJECT.md and DESIGN.md, write this plan'],
+  ['y','Get your go-ahead and decisions above'],
+  ['y','Spike: test gold and currency rate APIs return INR values','risk'],
+  ['y','Create Next.js project, git repo, lint, test runner (node --test)'],
+  ['y','Schema migration for all tables with row-level security (written, not yet run)'],
+  ['y','Supabase project created, schema migration run, keys in .env.local'],
+  ['w','Run 0002_grants.sql, invite both emails, then sign in on this computer','needs you'],
+  ['y','Design tokens from DESIGN.md: colour, type, glass, honeycomb'],
+  ['y','App shell: floating tab bar, Add button, sheet (back links come with Phase 1 detail screens)'],
+  ['y','Magic link login, two users only, "added by" from session (code done, untested until Supabase exists)'],
+  ['y','PWA manifest and icon'],
+  ['','iPhone home-screen icon (PNG) and install test'],
+  ['','Deploy to Vercel; check on iPhone and desktop'],
+ ]],
+ ['Accounts', 'All account types and the Accounts screen', [
+  ['','Bank and cash accounts: add, edit, opening balance'],
+  ['','Foreign currency holdings, converted to INR'],
+  ['','Gold holdings: items, grams, purity, value from rate'],
+  ['','Manual rate entry for gold and currencies'],
+  ['','Accounts grouped list screen'],
+  ['','Gold screen: value, rate, holdings, summary'],
+  ['y','Indian number formatting helper with tests'],
+ ]],
+ ['Transactions', 'Add entry in 3 taps', [
+  ['','Add entry sheet: type switch, amount, category, account, date, note'],
+  ['','Expense, income, transfer logic with derived balances'],
+  ['','Agency tag on entries'],
+  ['','Edit and delete entries'],
+  ['','Tests: balances stay correct after add, edit, delete'],
+  ['','Measure: common entry takes 3 taps'],
+ ]],
+ ['Budgets', 'Monthly envelopes and subscriptions', [
+  ['','Envelopes: Household, Food, Subscriptions, Savings, Personal (editable)'],
+  ['','Spent and left per envelope, Agency excluded'],
+  ['','Amber at 80%, red when over, with text ("₹340 over")'],
+  ['','Month left ring'],
+  ['','Subscriptions list with amount, cycle, renewal date'],
+ ]],
+ ['Home', 'The first screen', [
+  ['','Net worth summary card (all accounts incl. gold, FX, Qardan)'],
+  ['','In and out this month'],
+  ['','Accounts summary list'],
+  ['','Coming up: renewals and Qardan returns'],
+ ]],
+ ['Agency', 'Freelance earnings kept apart', [
+  ['','Earned, spent, profit this month'],
+  ['','6-month trend chart'],
+  ['','Agency entries list'],
+  ['','Confirm: in net worth, out of household budget'],
+ ]],
+ ['Qardan Hasana and reminders', 'Deposits and what is due', [
+  ['','Husaini Qardan Hasana deposits: amount, source, dates, return amount'],
+  ['','Giving a deposit creates the transfer out'],
+  ['','Mark returned: creates transfer back, status returned'],
+  ['','Next return countdown, active and returned lists'],
+  ['','In-app reminders: Qardan 3 days before, subscription renewals'],
+ ]],
+ ['Rates sync', 'On demand, with fallback', [
+  ['','Sync rates button: fetch gold (22K, 24K) and currencies'],
+  ['','Store rate and synced time; show "Last synced"'],
+  ['','Failed fetch keeps last rate and offers manual override'],
+ ]],
+ ['Activity', 'Everything, findable', [
+  ['','All entries grouped by day'],
+  ['','Search by note, category, amount'],
+  ['','Filter by person and Agency'],
+ ]],
+ ['Polish and launch', 'Ready for daily use', [
+  ['','Accessibility pass: contrast, labels, 44px targets'],
+  ['','Reduced motion and reduced transparency'],
+  ['','Empty, loading and error states on every screen'],
+  ['','Data export (CSV) and backup check'],
+  ['','Both of you use it for a week; fix what comes up'],
+ ]],
+];
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('dec').innerHTML = decisions.map(([k, v, s]) =>
+ `<div><b>${esc(k)}</b> <span class="pend">${s === 'pending' ? 'Recommended, awaiting your OK' : 'Decided'}</span><br><span class="f">${esc(v)}</span></div>`).join('');
+
+let all = 0, done = 0, current = '';
+document.getElementById('phases').innerHTML = phases.map(([name, desc, tasks], i) => {
+ const d = tasks.filter(t => t[0] === 'y').length;
+ all += tasks.length; done += d;
+ const w = tasks.find(t => t[0] === 'w') || (d < tasks.length && d > 0 ? tasks.find(t => t[0] !== 'y') : null);
+ if (!current && w) current = `Phase ${i}: ${w[1]}`;
+ const complete = d === tasks.length;
+ return `<h2>Phase ${i}</h2><details class="g${complete ? ' done' : ''}" ${!complete && (d > 0 || i === 0) ? 'open' : ''}>
+  <summary><span class="ic">${complete ? '✓' : i}</span><span><span class="t">${esc(name)}</span><br><span class="f">${esc(desc)}</span></span><span class="cnt">${d} of ${tasks.length}</span></summary>
+  <div class="bar"><i style="width:${d / tasks.length * 100}%"></i></div>
+  <ul>${tasks.map(([s, t, tag]) => `<li class="${s}"><span class="bx"></span><span>${esc(t)}${tag ? `<span class="tag">${esc(tag)}</span>` : ''}</span></li>`).join('')}</ul></details>`;
+}).join('');
+
+const p = Math.round(done / all * 100);
+document.getElementById('pct').textContent = p + '%';
+document.getElementById('tot').textContent = `${done} of ${all} tasks done`;
+document.getElementById('now').innerHTML = current ? `Up next: <b>${esc(current)}</b>` : '';
+document.getElementById('arc').setAttribute('stroke-dasharray', `${327 * done / all} 327`);
+document.getElementById('upd').textContent = 'Last updated ' + updated;
+}
+</script>
+</body>
+</html>
