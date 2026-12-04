@@ -1,0 +1,22 @@
+.wrap {
+  position: fixed; z-index: 10;
+  left: 20px; right: 20px; bottom: calc(28px + env(safe-area-inset-bottom));
+  max-width: 600px; margin: 0 auto;
+  display: flex; gap: 12px; align-items: center;
+}
+.bar { flex: 1; display: flex; border-radius: 999px; padding: 6px; }
+.tab {
+  flex: 1; min-height: 50px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  font-size: 10px; font-weight: 500; color: var(--mut); border-radius: 999px;
+}
+.on { color: var(--accent); font-weight: 600; }
+.add {
+  flex: none; width: 56px; height: 56px; border: 0; border-radius: 50%; cursor: pointer;
+  background: var(--accent); display: grid; place-items: center;
+  box-shadow: 0 10px 24px -8px rgba(37, 99, 235, 0.55);
+}
+.add:hover { background: var(--accent-hover); }
+.fade {
+  position: fixed; z-index: 9; left: 0; right: 0; bottom: 0; height: 140px; pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff 70%);
+}

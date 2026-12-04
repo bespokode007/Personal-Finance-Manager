@@ -1,0 +1,12 @@
+.sheet {
+  border: 0; padding: 0 20px 40px; margin: auto auto 0; width: 100%; max-width: 640px; min-height: 85dvh;
+  border-radius: 28px 28px 0 0; background: #fff; color: var(--ink);
+  animation: up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.sheet::backdrop { background: rgba(15, 23, 42, 0.25); }
+.head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 56px; }
+.title { font-size: 17px; font-weight: 600; margin: 0; }
+.link { justify-self: start; min-height: 44px; border: 0; background: none; color: var(--accent); font-size: 17px; cursor: pointer; padding: 0; }
+.save { justify-self: end; font-weight: 600; }
+.link:disabled { color: var(--mut); cursor: default; }
+@keyframes up { from { transform: translateY(100%); } }
