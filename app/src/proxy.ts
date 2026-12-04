@@ -24,9 +24,10 @@ export async function proxy(request: NextRequest) {
     },
   });
 
-  const { data } = await db.auth.getUser();
+  // getClaims checks the token locally when it can, instead of a round trip to Supabase on every click.
+  const { data } = await db.auth.getClaims();
   const open = request.nextUrl.pathname.startsWith("/login");
-  if (!data.user && !open) return NextResponse.redirect(new URL("/login", request.url));
+  if (!data?.claims && !open) return NextResponse.redirect(new URL("/login", request.url));
   return response;
 }
 

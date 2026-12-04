@@ -1,3 +1,4 @@
+import { deltas, type Entry } from "./entry";
 import { fxToPaise, goldToPaise } from "./money";
 import { supabase } from "./supabase";
 
@@ -22,12 +23,7 @@ export async function loadAccounts(): Promise<Account[]> {
   if (acc.error) throw acc.error;
   if (tx.error) throw tx.error;
   // shortcut: sums every entry in JS; move to a SQL view once there are tens of thousands of entries.
-  const delta = new Map<string, number>();
-  const add = (id: string | null, n: number) => id && delta.set(id, (delta.get(id) ?? 0) + n);
-  for (const t of tx.data) {
-    add(t.to_account, Number(t.amount));
-    add(t.from_account, -Number(t.amount));
-  }
+  const delta = deltas(tx.data);
   return acc.data.map((a) => ({ ...a, opening_balance: Number(a.opening_balance), balance: Number(a.opening_balance) + (delta.get(a.id) ?? 0) }));
 }
 
@@ -56,3 +52,18 @@ export function goldINR(g: GoldItem, rates: Map<string, Rate>) {
 }
 
 export const shortDate = (iso: string) => new Date(iso).toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "Asia/Kolkata" });
+
+export async function loadEntries(accountId?: string, limit = 50): Promise<Entry[]> {
+  let q = (await supabase()).from("transactions").select("*").order("date", { ascending: false }).order("created_at", { ascending: false }).limit(limit);
+  if (accountId && !/^[0-9a-f-]{36}$/i.test(accountId)) return []; // it goes into the filter text below
+  if (accountId) q = q.or(`from_account.eq.${accountId},to_account.eq.${accountId}`);
+  const { data, error } = await q;
+  if (error) throw error;
+  return data.map((e) => ({ ...e, amount: Number(e.amount) }));
+}
+
+export async function loadEntry(id: string): Promise<Entry | null> {
+  const { data, error } = await (await supabase()).from("transactions").select("*").eq("id", id).maybeSingle();
+  if (error) throw error;
+  return data && { ...data, amount: Number(data.amount) };
+}
