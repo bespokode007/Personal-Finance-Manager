@@ -1,4 +1,5 @@
 "use server";
+import { redirect } from "next/navigation";
 import { loadAccounts } from "./data";
 import { readEntry } from "./entry";
 import { supabase } from "./supabase";
@@ -33,4 +34,9 @@ export async function deleteEntry(id: string): Promise<string | null> {
 // shortcut: entries are INR-only in v1, so foreign-currency accounts are left out.
 export async function entryAccounts() {
   return (await loadAccounts()).filter((a) => a.type !== "fx").map(({ id, name }) => ({ id, name }));
+}
+
+export async function lock() {
+  await (await supabase()).auth.signOut();
+  redirect("/login");
 }
