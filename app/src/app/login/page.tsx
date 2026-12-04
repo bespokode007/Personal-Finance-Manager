@@ -7,16 +7,31 @@ import s from "./login.module.css";
 export const instant = false;
 
 // One hidden household account; the PIN is its Supabase password, so row-level security
-// and Supabase's limit on repeated wrong guesses still protect the data.
+// and a lockout counted in the database (migration 0004) still protect the data.
 const email = (process.env.HOUSEHOLD ?? "").split(",")[0]?.split(":").pop()?.trim();
+
+// Locked-until time from the database, or null. Fails closed: if the check can't run, the screen stays locked.
+async function lockedUntil(db: Awaited<ReturnType<typeof supabase>>) {
+  const { data, error } = await db.rpc("pin_locked_until");
+  if (error) {
+    console.error("pin lock check failed:", error.message);
+    return new Date(Date.now() + 60_000).toISOString();
+  }
+  return data as string | null;
+}
 
 async function unlock(form: FormData) {
   "use server";
+  const db = await supabase();
+  if (await lockedUntil(db)) redirect("/login");
   const pin = String(form.get("pin") ?? "");
-  if (!email || !/^\d{6}$/.test(pin)) redirect("/login?e=1");
-  const { error } = await (await supabase()).auth.signInWithPassword({ email, password: pin });
-  if (error) console.error("unlock failed:", error.status, error.code, error.message);
-  redirect(!error ? "/" : error.status === 429 ? "/login?e=wait" : "/login?e=1");
+  const { error } = email && /^\d{6}$/.test(pin) ? await db.auth.signInWithPassword({ email, password: pin }) : { error: { status: 400 } };
+  if (!error) {
+    await db.rpc("pin_succeeded");
+    redirect("/");
+  }
+  if (error.status !== 429) await db.rpc("pin_failed"); // every wrong PIN counts, whatever the device
+  redirect("/login?e=1");
 }
 
 // Bills: left position %, fall seconds, delay seconds, size scale, sway direction.
@@ -39,7 +54,8 @@ const Bill = () => (
 );
 
 export default async function Login({ searchParams }: PageProps<"/login">) {
-  const { e } = await searchParams;
+  const [{ e }, until] = await Promise.all([searchParams, supabase().then(lockedUntil)]);
+  const at = until && new Date(until).toLocaleTimeString("en-IN", { hour: "numeric", minute: "2-digit", timeZone: "Asia/Kolkata" });
   return (
     <main className={s.stage}>
       <div className={s.rain} aria-hidden="true">
@@ -58,9 +74,9 @@ export default async function Login({ searchParams }: PageProps<"/login">) {
         <div className={s.mark} aria-hidden="true">₹</div>
         <h1 className={s.title}>Welcome home</h1>
         <p className={s.sub}>Enter your PIN to open Our Money</p>
-        <PinInput error={!!e} />
+        <PinInput error={!!e && !until} locked={!!until} />
         <p role="alert" className={s.error}>
-          {e === "wait" ? "Too many tries. Wait a few minutes." : e ? "That PIN didn’t work. Try again." : ""}
+          {until ? `Too many wrong tries. Locked until ${at}.` : e ? "That PIN didn’t work. Try again." : ""}
         </p>
       </form>
     </main>

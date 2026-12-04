@@ -3,7 +3,7 @@ import { useState } from "react";
 import s from "@/app/login/login.module.css";
 
 // Six boxes over one real input; submits itself on the sixth digit.
-export function PinInput({ error }: { error: boolean }) {
+export function PinInput({ error, locked }: { error: boolean; locked: boolean }) {
   const [pin, setPin] = useState("");
   const [busy, setBusy] = useState(false);
   return (
@@ -13,12 +13,12 @@ export function PinInput({ error }: { error: boolean }) {
         name="pin"
         inputMode="numeric"
         autoComplete="current-password"
-        autoFocus
+        autoFocus={!locked}
         maxLength={6}
         pattern="\d{6}"
         required
         value={pin}
-        disabled={busy}
+        disabled={busy || locked}
         onChange={(e) => {
           const v = e.target.value.replace(/\D/g, "").slice(0, 6);
           setPin(v);
